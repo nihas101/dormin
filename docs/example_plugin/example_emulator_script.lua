@@ -24,7 +24,7 @@ local url = "http://127.0.0.1:8091/<slug>" -- <slug> needs to match the slug you
 local is_windows = package.config:sub(1, 1) == "\\"
 
 -- TODO: Pull the detection out of this function, so we only need to do it once
-local function send_to_dormin(tbl)
+local function post_event(tbl)
     local message = {
         payload = tbl
     }
@@ -46,4 +46,4 @@ end
 
 -- SCRIPT
 
--- Add your scripting here to extract data from the emulator and send it to the backend via send_to_dormin
+-- Add your scripting here to extract data from the emulator and send it to the backend via post_event

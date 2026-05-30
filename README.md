@@ -75,7 +75,7 @@ The Lua Runtime in Dormin has several helper functions registered in the global 
 
 ### Prerequisite
 
-- [Go](https://go.dev/)
+- [Go 1.23](https://go.dev/)
 
 ### How to run tests
 
