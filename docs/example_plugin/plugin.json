@@ -1,0 +1,9 @@
+{
+  "pluginType": {
+    "language": "lua",
+    "version": 1
+  },
+  "name": "Example Plugin",
+  "slug": "/example",
+  "script": "plugin.lua"
+}

@@ -1,0 +1,26 @@
+<script>
+    (function () {
+        const socket = new WebSocket("ws://" + window.location.host + "/ws");
+        socket.onmessage = (event) => {
+            const msg = JSON.parse(event.data);
+            if (msg.action === "writeHTML") {
+                const el = document.getElementById(msg.target);
+                if (el) {
+                    el.innerHTML = msg.content;
+                }
+            } else if (msg.action === "callJS") {
+                if (typeof window[msg.function] === "function") {
+                    window[msg.function](...msg.args);
+                }
+            }
+        };
+        socket.onclose = () => {
+            console.log(
+                "WebSocket connection closed, retrying in 3 seconds...",
+            );
+            setTimeout(() => {
+                window.location.reload();
+            }, 3000);
+        };
+    })();
+</script>
