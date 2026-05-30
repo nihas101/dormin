@@ -4,6 +4,9 @@ Dormin is a bridge that lets emulators push data to a web page running in a brow
 This allows for flexible, fancy per‑game overlays (e.g. live statistics, translation comparisons) without being tied to the performance and capabilities of an emulator's scripting and plugin functionality.
 
 ## How to start the project
+
+Expected directory structure
+
 ```
 /
 ├─ dormin
