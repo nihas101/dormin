@@ -5,7 +5,7 @@ This allows for flexible, fancy per‑game overlays (e.g. live statistics, trans
 
 ## How to start the project
 
-Expected directory structure
+Example directory structure
 
 ```
 /
