@@ -51,7 +51,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
-          name: dormin-${{ matrix.os }}-${{ matrix.arch }}-go${{ matrix.go-version }}
-          path: dist/${{ matrix.os }}-${{ matrix.arch }}/*
+          files: dist/${{ matrix.os }}-${{ matrix.arch }}/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
