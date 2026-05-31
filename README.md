@@ -92,7 +92,7 @@ go test ./...
 ```bash
 go run ./cmd/dormin
 ```
-The server starts on **http://localhost:{server.port}** (configurable via `config.json`).
+The server starts on `http://localhost:{server.port}` (configurable via `config.json`).
 
 ### Building the Executable
 
