@@ -1,5 +1,3 @@
--- TODO: Two functions? One for rendering the html, the other for handling events
-
 function handle_event(msg)
     print("HandleEvent called...")
 
