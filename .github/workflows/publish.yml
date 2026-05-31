@@ -45,7 +45,7 @@ jobs:
             BIN_NAME="${BIN_NAME}.exe"
           fi
           mkdir -p "$OUT_DIR"
-          go build -ldflags="-s -w" -o "$OUT_DIR/$BIN_NAME" ./...
+          go build -ldflags="-s -w" -o "$OUT_DIR/$BIN_NAME" ./cmd/dormin/
 
       - name: Upload Release Assets
         uses: softprops/action-gh-release@v2
