@@ -36,6 +36,7 @@ jobs:
           CGO_ENABLED: 0 # Disallow calling C code from Go
           GOOS: ${{ steps.target.outputs.GOOS }}
           GOARCH: ${{ steps.target.outputs.GOARCH }}
+          OUT_DIR: dist/${{ matrix.os }}-${{ matrix.arch }}
         # -s -> Disable symbol table
         # -w -> disable DWARF generation (debugging information)
         run: |
@@ -43,8 +44,8 @@ jobs:
           if [ "${{ steps.target.outputs.GOOS }}" = "windows" ]; then
             BIN_NAME="${BIN_NAME}.exe"
           fi
-          mkdir -p dist/${{ matrix.os }}-${{ matrix.arch }}
-          go build -ldflags="-s -w" -o dist/${{ matrix.os }}-${{ matrix.arch }}/$BIN_NAME ./...
+          mkdir -p "$OUT_DIR"
+          go build -ldflags="-s -w" -o "$OUT_DIR/$BIN_NAME" ./...
 
       - name: Upload Release Assets
         uses: softprops/action-gh-release@v2
