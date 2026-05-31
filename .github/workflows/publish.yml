@@ -40,7 +40,7 @@ jobs:
         # -s -> Disable symbol table
         # -w -> disable DWARF generation (debugging information)
         run: |
-          BIN_NAME=dormin
+          BIN_NAME=dormin_${{ matrix.os }}_${{ matrix.arch }}
           if [ "${{ steps.target.outputs.GOOS }}" = "windows" ]; then
             BIN_NAME="${BIN_NAME}.exe"
           fi
