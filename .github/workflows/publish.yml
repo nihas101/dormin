@@ -1,0 +1,56 @@
+# This workflow will create binaries for each release platform and attach them to a newly created tag
+
+name: Go-Release
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    strategy:
+      matrix:
+        go-version: [1.23.4]
+        os: [linux, windows]
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: ${{ matrix.go-version }}
+
+      - name: Determine target
+        id: target
+        run: |
+          echo "GOOS=${{ matrix.os }}" >> $GITHUB_OUTPUT
+          echo "GOARCH=${{ matrix.arch }}" >> $GITHUB_OUTPUT
+
+      - name: Build
+        env:
+          CGO_ENABLED: 0 # Disallow calling C code from Go
+          GOOS: ${{ steps.target.outputs.GOOS }}
+          GOARCH: ${{ steps.target.outputs.GOARCH }}
+          OUT_DIR: dist/${{ matrix.os }}-${{ matrix.arch }}
+        # -s -> Disable symbol table
+        # -w -> disable DWARF generation (debugging information)
+        run: |
+          BIN_NAME=dormin_${{ matrix.os }}_${{ matrix.arch }}
+          if [ "${{ steps.target.outputs.GOOS }}" = "windows" ]; then
+            BIN_NAME="${BIN_NAME}.exe"
+          fi
+          mkdir -p "$OUT_DIR"
+          go build -ldflags="-s -w" -o "$OUT_DIR/$BIN_NAME" ./cmd/dormin/
+
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: dist/${{ matrix.os }}-${{ matrix.arch }}/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
