@@ -36,7 +36,7 @@ func (repo *PluginRepository) LoadPlugins() error {
 		pluginDirPath := filepath.Join(repo.config.Path, entry.Name())
 		plugin, pluginErr := ParsePlugin(pluginDirPath, repo.webSocket)
 		if pluginErr != nil {
-			log.Fatalf("Failed to parse a plugin: %v", pluginErr)
+			log.Printf("Failed to parse a plugin (%s): %v", entry.Name(), pluginErr)
 		}
 		repo.repository[plugin.pluginConfig.Slug] = *plugin
 	}

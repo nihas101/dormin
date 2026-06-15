@@ -34,7 +34,7 @@ func (l *LuaRuntime) initRuntime() error {
 	// Load script file
 	doFileErr := l.LuaState.DoFile(l.luaScriptPath)
 	if doFileErr != nil {
-		log.Fatalf("Error initializing Lua runtime: %v", doFileErr)
+		log.Printf("Error initializing Lua runtime: %v", doFileErr)
 		return doFileErr
 	}
 
