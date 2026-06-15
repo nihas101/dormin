@@ -10,7 +10,11 @@
                 }
             } else if (msg.action === "callJS") {
                 if (typeof window[msg.function] === "function") {
-                    window[msg.function](...msg.args);
+                    if (msg.args) {
+                        window[msg.function](...msg.args);
+                    } else {
+                        window[msg.function]();
+                    }
                 }
             }
         };
