@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"log"
+	"strconv"
 
 	lua "github.com/yuin/gopher-lua"
 	messages "nihas101.de/dormin/internal/messages"
@@ -98,7 +99,14 @@ func (l *LuaRuntime) toLValue(val any) lua.LValue {
 	case map[string]any:
 		table := l.LuaState.NewTable()
 		for k, val := range v {
-			table.RawSetString(k, l.toLValue(val))
+			// If the key can be parsed as number
+			// we do so, to re-construct arrays
+			n, err := strconv.Atoi(k)
+			if err != nil {
+				table.RawSetString(k, l.toLValue(val))
+			} else {
+				table.RawSetInt(n, l.toLValue(val))
+			}
 		}
 		return table
 	case []any:
